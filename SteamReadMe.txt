@@ -1,9 +1,9 @@
 [h1]Quasimorph Simple Data Loader[/h1]
 
 
-A simple utility which can export all of the game's data as well as importing changed data.
+A simple utility which can export all of the game's data as well as import data changes.
 
-Note that mod does not currently support changing the localization data.
+While this mod does export the localization data, it does not support changing it.
 
 The process is:
 [list]
@@ -25,7 +25,7 @@ The formatting is very important. Note that some editors like Visual Studio Code
 
 [h1]Usage[/h1]
 
-The remainder of this document is a detailed information of the mod's usage.
+The remainder of this document contains detailed information of the mod's usage.
 
 [h2]Source Data[/h2]
 

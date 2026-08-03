@@ -2,9 +2,9 @@
 
 ![thumbnail icon](media/thumbnail.png)
 
-A simple utility which can export all of the game's data as well as importing changed data.
+A simple utility which can export all of the game's data as well as import data changes.
 
-Note that mod does not currently support changing the localization data.
+While this mod does export the localization data, it does not support changing it.
 
 The process is:
 * Run the game with the mod installed.
@@ -24,7 +24,7 @@ The formatting is very important. Note that some editors like Visual Studio Code
 
 # Usage
 
-The remainder of this document is a detailed information of the mod's usage.
+The remainder of this document contains detailed information of the mod's usage.
 
 ## Source Data
 
