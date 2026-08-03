@@ -82,41 +82,4 @@ Source code is available on GitHub at https://github.com/NBKRedSpy/QM-SimpleData
 
 [h1]Change Log[/h1]
 
-[h1]2.2.1[/h1]
-[list]
-[*]UNSTABLE BETA.501 compatibility
-[/list]
-
-[h1]2.2.0[/h1]
-[list]
-[*]Added Pacts data
-[/list]
-
-[h1]2.1.2[/h1]
-[list]
-[*]Added 0.9.5 resources
-[/list]
-
-[h1]2.1.1[/h1]
-[list]
-[*]Support for v.0.8.5
-[*]Changed file extensions from .txt to .tsv to match the Data Export Mod.
-[*]Exports localization data.
-[/list]
-
-[h1]2.1.0[/h1]
-[list]
-[*]Moved config file directory.
-[/list]
-
-[h1]2.0.1[/h1]
-
-Added the new config_difficulty for version .8
-
-[h1]2.0.0[/h1]
-
-Converted to Steam Workshop
-
-[h1]1.0.0[/h1]
-
-Release
+See CHANGELOG.md at https://github.com/NBKRedSpy/QM-SimpleDataLoader
