@@ -2,24 +2,29 @@
 
 ![thumbnail icon](media/thumbnail.png)
 
-A simple utility which can export the game's data and also allows users to change the values.
+A simple utility which can export all of the game's data as well as importing changed data.
 
-This is useful for users who want to see the values and/or modify them for local use.
+Note that mod does not currently support changing the localization data.
 
-The data includes items, drop rates, mercs, etc.
-
-### Data Export Mod
-If the user only needs to view the data, consider using the "Data Export" mod as it is much less likely to break with game updates.
+The process is:
+* Run the game with the mod installed.
+* The mod will copy the data to the Export Folder found at `%AppData%\..\LocalLow\Magnum Scriptum Ltd\Quasimorph_ModConfigs\QM_SimpleDataLoader\Export`.
+* Copy files that need to be changed to the Import folder at `%AppData%\..\LocalLow\Magnum Scriptum Ltd\Quasimorph_ModConfigs\QM_SimpleDataLoader\Import`
+* Edit the files in the Import folder as needed.
+* Run the game to see the changes.
 
 ## Warning
 
-When a new version of the game is released, the import directory for this mod should be deleted and the game run again to export the latest data. 
+When a new version of the game is released, any files that were copied to the import directory should be deleted and the desired edits should again be made from copies from the Export folder.
 Otherwise the game may crash or cause game corruption.
 
 Due to how this mod currently works, it has a high chance of breaking on new versions of the game. If there are any issues, unsubscribe from the mod.
 
+The formatting is very important. Note that some editors like Visual Studio Code will write out four spaces instead of a tab when pressing the tab key.  This will break the import.
 
 # Usage
+
+The remainder of this document is a detailed information of the mod's usage.
 
 ## Source Data
 
@@ -31,9 +36,14 @@ The localization data is also exported, but currently is not imported.
 ### Data Overview
 The files often contain more than one table, with each table starting with a `#<table name>`
 
-The item ids generally do not match the name displayed in the game, so the user will need to find the actual item ids themselves.  
+The item ids generally do not match the name displayed in the game, so the user will need to find the actual item ids.  An easy way to find an item's id is to search for the text in the localization.tsv.  A part of the localization key should be the item's ID.  
 
-The debug's console command `itemscan` allows the user to mouse over an item to get the id.
+For example, Raptor has the id of `anc_shotgun_1`.
+`item.anc_shotgun_1.name	Raptor`
+
+The debug's console command `itemscan` allows the user to mouse over an item to get the id, and the `allitems` command will spawn one of everything the the ship's cargo.
+
+**WARNING:** Using any console command will disable achievements for that save.
 
 ## Change Data
 
