@@ -19,6 +19,11 @@ namespace QM_SimpleDataLoader
         /// </summary>
         public bool DumpData { get; set; } = true;
 
+        /// <summary>
+        /// If enabled, will archive the data to the export directory if the data has changed.  Defaults to false.
+        /// </summary>
+        public bool ArchiveData { get; set; } = false;   
+
         public static ModConfig LoadConfig(string configPath)
         {
             ModConfig config;

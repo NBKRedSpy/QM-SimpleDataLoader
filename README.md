@@ -33,6 +33,10 @@ This data will be replaced on every game run.
 
 The localization data is also exported, but currently is not imported.
 
+If the data has changed, a warning will be added to the game's Player log, indicating which file has been overwritten.
+
+To backup old copies of the data on change, see the ArchiveData option in the [configuration](#configuration) section.
+
 ### Data Overview
 The files often contain more than one table, with each table starting with a `#<table name>`
 
@@ -45,13 +49,14 @@ The debug's console command `itemscan` allows the user to mouse over an item to 
 
 **WARNING:** Using any console command will disable achievements for that save.
 
+
 ## Change Data
 
 To modify the data, make a change to a file or files in the Export folder and copy them to the Import folder found at `%AppData%\..\LocalLow\Magnum Scriptum Ltd\Quasimorph_ModConfigs\QM_SimpleDataLoader\Import`
 
 When the game is run, the changes will be imported.
 
-It should be possible to add or remove items, but I have not tried that.  
+When importing data to the game, it may not be safe to remove the mod without losing the save.  It depends on what is changed.
 
 ### Important Notes
 
@@ -66,6 +71,7 @@ The configuration file will be created on the first game run and can be found at
 |Name|Default|Description|
 |--|--|--|
 |DumpData|true|If true, exports the `config_*` files to the export directory|
+|ArchiveData|false|If true, will create a backup of files that have changed in an Archive sub folder|
 
 # Support
 If you enjoy my mods and want to buy me a coffee, check out my [Ko-Fi](https://ko-fi.com/nbkredspy71915) page.

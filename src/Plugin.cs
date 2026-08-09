@@ -51,6 +51,11 @@ namespace QM_SimpleDataLoader
             new Harmony("NBKRedSpy_" + ModAssemblyName).PatchAll();
         }
 
+        public static void LogWarning(string message)
+        {
+            Debug.LogWarning($"[{ModAssemblyName}] {message} ");
+        }
+
         public static void Log(string message)
         {
             Debug.Log($"[{ModAssemblyName}] {message} ");

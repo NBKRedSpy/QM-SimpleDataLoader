@@ -29,7 +29,7 @@ namespace QM_SimpleDataLoader
                 DataExportProcessor dataExportProcessor = new DataExportProcessor();
 
                 string dumpDirectory = Plugin.ExportDir;
-                dataExportProcessor.Export(Plugin.ExportDir);
+                dataExportProcessor.Export(Plugin.ExportDir, Plugin.Config.ArchiveData);
 
 
             }

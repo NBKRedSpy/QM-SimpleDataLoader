@@ -1,37 +1,30 @@
 ﻿using MGSC;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 
 namespace QM_SimpleDataLoader
 {
     internal class DataExportProcessor
     {
-
-        public void Export(string exportDirectory)
+        public void Export(string exportDirectory, bool archiveData)
         {
             Directory.CreateDirectory(exportDirectory);
 
-            LocalizationExport(exportDirectory);
-            ConfigDataExport(exportDirectory);
+            LocalizationExport(exportDirectory, archiveData);
+            ConfigDataExport(exportDirectory, archiveData);
         }
 
-        private void LocalizationExport(string exportDirectory)
+        private void LocalizationExport(string exportDirectory, bool archiveData)
         {
             TextAsset textAsset = Resources.Load("localization") as TextAsset;
             string exportFilePath = Path.Combine(exportDirectory, "localization.tsv");
 
-            WriteIfDifferent(exportFilePath, textAsset.text);
+            WriteIfDifferent(exportFilePath, textAsset.text, archiveData);
         }
 
-        private void ConfigDataExport(string exportDirectory)
+        private void ConfigDataExport(string exportDirectory, bool archiveData)
         {
             List<string> configFileNames = new List<string>()
             {
@@ -55,13 +48,10 @@ namespace QM_SimpleDataLoader
                 "config_keybinding",
             };
 
-            string currentAssetName;
             foreach (string assetName in configFileNames)
             {
                 try
                 {
-                    currentAssetName = assetName;
-
                     TextAsset obj = Resources.Load(assetName) as TextAsset;
 
                     if (obj == null)
@@ -69,14 +59,10 @@ namespace QM_SimpleDataLoader
                         throw new NotImplementedException("Failed open " + assetName + " in Resources folder.");
                     }
 
-
                     string exportFilePath = Path.Combine(exportDirectory, assetName + ".tsv");
-
                     string output = obj.text;
 
-                    //Save some disk wear 
-                    WriteIfDifferent(exportFilePath, output);
-
+                    WriteIfDifferent(exportFilePath, output, archiveData);
                 }
                 catch (Exception ex)
                 {
@@ -88,18 +74,47 @@ namespace QM_SimpleDataLoader
 
         /// <summary>
         /// Writes the file if the data is different from what is already on disk.
+        /// If the file exists and has changed, archives the existing file before overwriting it.
         /// </summary>
-        private void WriteIfDifferent(string exportFilePath, string output)
+        private void WriteIfDifferent(string exportFilePath, string output, bool archiveData)
         {
-            if (!File.Exists(exportFilePath) || File.ReadAllText(exportFilePath) != output)
+            if (!File.Exists(exportFilePath))
             {
                 File.WriteAllText(exportFilePath, output);
+                return;
             }
+
+            string existingContent = File.ReadAllText(exportFilePath);
+            if (existingContent == output)
+            {
+                return;
+            }
+
+            Plugin.LogWarning($"File '{exportFilePath}' has changed.");
+
+            if (archiveData)
+            {
+                ArchiveFile(exportFilePath);
+            }
+
+            File.WriteAllText(exportFilePath, output);
         }
 
+        private void ArchiveFile(string sourceFilePath)
+        {
+            string sourceDirectory = Path.GetDirectoryName(sourceFilePath);
+            string archiveDirectory = Path.Combine(sourceDirectory, "Archive");
+            Directory.CreateDirectory(archiveDirectory);
 
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(sourceFilePath);
+            string extension = Path.GetExtension(sourceFilePath);
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+
+            string archiveFilePath = Path.Combine(
+                archiveDirectory,
+                fileNameWithoutExtension + "_" + timestamp + extension);
+
+            File.Copy(sourceFilePath, archiveFilePath, false);
+        }
     }
-
-
-
 }

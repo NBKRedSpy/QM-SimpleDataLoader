@@ -1,3 +1,6 @@
+# 2.3.0
+* Added option to archive data files if they have changed.
+
 # 2.2.2
 * Beta to 1.0
 

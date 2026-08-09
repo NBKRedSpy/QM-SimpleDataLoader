@@ -34,6 +34,10 @@ This data will be replaced on every game run.
 
 The localization data is also exported, but currently is not imported.
 
+If the data has changed, a warning will be added to the game's Player log, indicating which file has been overwritten.
+
+To backup old copies of the data on change, see the ArchiveData option in the configuration section.
+
 [h3]Data Overview[/h3]
 
 The files often contain more than one table, with each table starting with a [i]#<table name>[/i]
@@ -53,7 +57,7 @@ To modify the data, make a change to a file or files in the Export folder and co
 
 When the game is run, the changes will be imported.
 
-It should be possible to add or remove items, but I have not tried that.
+When importing data to the game, it may not be safe to remove the mod without losing the save.  It depends on what is changed.
 
 [h3]Important Notes[/h3]
 
@@ -79,6 +83,14 @@ The configuration file will be created on the first game run and can be found at
 [td]true
 [/td]
 [td]If true, exports the [i]config_*[/i] files to the export directory
+[/td]
+[/tr]
+[tr]
+[td]ArchiveData
+[/td]
+[td]false
+[/td]
+[td]If true, will create a backup of files that have changed in an Archive sub folder
 [/td]
 [/tr]
 [/table]
