@@ -19,19 +19,17 @@ The process is:
 When a new version of the game is released, any files that were copied to the import directory should be deleted and the desired edits should again be made from copies from the Export folder.
 Otherwise the game may crash or cause game corruption.
 
-Due to how this mod currently works, it has a high chance of breaking on new versions of the game. If there are any issues, unsubscribe from the mod.
-
 The formatting is very important. Note that some editors like Visual Studio Code will write out four spaces instead of a tab when pressing the tab key.  This will break the import.
 
-## Hooks
-Note that any mod loading hooks for the data will not be called.
-This means that if a mod depends on invoking code if a particular set of data has been loaded, it will no be called.
+## Other Mods vs Data Load
+
+Due to how the game loads data, if there are two or more mods that are changing data, the last mod that loaded the data wins.
+The mod load order can be changed using the gear icon on the upper right of the main menu.  Try moving this mod lower in the list.
 
 # Usage
 
 The remainder of this document contains detailed information of the mod's usage.
 
-## Source Data
 
 When the game is run, the game's config_* files will be exported to the `%AppData%\..\LocalLow\Magnum Scriptum Ltd\Quasimorph_ModConfigs\QM_SimpleDataLoader\Export` folder.
 This data will be replaced on every game run.
