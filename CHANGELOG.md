@@ -1,3 +1,7 @@
+# 2.4.0
+* Converted to using the game's built in data load hooks.
+* Now supports localization imports.
+
 # 2.3.0
 * Added option to archive data files if they have changed.
 

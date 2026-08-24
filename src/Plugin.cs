@@ -34,6 +34,29 @@ namespace QM_SimpleDataLoader
         public Plugin(HookEvents hookEvents, bool isBeta) : base(hookEvents, isBeta)
         {
             hookEvents.BeforeBootstrap += BeforeBootstrap;
+            hookEvents.ResourcesLoad += ResourcesLoad;
+        }
+
+
+        /// <summary>
+        /// Loads any files from the import directory using the game's built in hook.
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
+        private UnityEngine.Object ResourcesLoad(string path)
+        {
+            string importFileName = Path.Combine(Plugin.ImportDir, path + ".tsv");
+
+            string resourceText;
+
+            if (File.Exists(importFileName))
+            {
+                Plugin.Log($"Importing config file: {importFileName}");
+                resourceText = File.ReadAllText(importFileName);
+                return new TextAsset(resourceText);
+            }
+
+            return null;
         }
 
         public void BeforeBootstrap(IModContext context)
