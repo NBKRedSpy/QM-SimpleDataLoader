@@ -62,6 +62,9 @@ namespace SimpleDataLoader_Bootstrap
             }
         }
 
+        [Hook(ModHookType.ResourcesLoad)]
+        public static UnityEngine.Object ResourcesLoadCallback(string path) => HookEvents.ResourcesLoad?.Invoke(path);
+
         [Hook(ModHookType.AfterConfigsLoaded)]
         public static void AfterConfigsLoadedCallback(IModContext context) => HookEvents.AfterConfigsLoaded?.Invoke(context);
 

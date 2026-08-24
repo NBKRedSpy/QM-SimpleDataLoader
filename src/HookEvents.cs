@@ -15,5 +15,7 @@ namespace SimpleDataLoader_Bootstrap
 
         public Action<IModContext> BeforeBootstrap;
         public Action<IModContext> AfterConfigsLoaded;
+
+        public Func<string, UnityEngine.Object> ResourcesLoad;
     }
 }
