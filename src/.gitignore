@@ -5,6 +5,7 @@
 
 package
 SteamTest/
+*.lscache
 *.zip
 # User-specific files
 *.rsuser
